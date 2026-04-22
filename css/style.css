@@ -1,0 +1,230 @@
+@font-face {
+    font-family: "Cormorant Infant";
+    src: local("Cormorant Infant Light"), 
+         local("CormorantInfant-Light"),
+         url("../fonts/CormorantInfant-Light.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Infant";
+    src: local("Cormorant Infant SemiBold Italic"),
+         local("CormorantInfant-SemiBoldItalic"),
+         url("../fonts/CormorantInfant-SemiBoldItalic.woff2") format("woff2");
+    font-weight: 600;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Cormorant Infant";
+    src: local("Cormorant Infant SemiBold Italic"),
+         local("CormorantInfant-SemiBoldItalic"),
+         url("../fonts/CormorantInfant-BoldItalic.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "PT Sans";
+    src: local("PT Sans"), 
+         local("PTSans-Regular"),
+         url("../fonts/PTSans-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+:root {
+    --primary-color: #417A82;
+    --accent-color: #B84C74;
+    --background-color: #E3F6F5;
+    --text-dark: #052E4C;
+
+    --title-font-family: "Cormorant Infant";
+}
+
+html {
+    min-width: 320px;
+    font-size: 10px;
+    font-family: "PT Sans", "Arial", sans-serif;
+    line-height: 1;
+}
+
+.container {
+    padding-inline: 20px;
+}
+
+.quiz {
+    padding: 48px 20px;
+    background-color: var(--background-color);
+}
+
+.quiz__box {
+    position: relative;
+    padding-block-start: 1lh;
+    padding-block-end: 40px;
+    padding-inline: 24px;
+    border: 1px solid var(--primary-color);
+}
+
+.quiz__label {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    width: 29ch;
+    padding-inline: 2ch;
+
+    font-size: 1.3rem;
+    line-height: 1.23;
+    color: var(--primary-color);
+
+    background-color: var(--background-color);
+}
+
+.title {
+    display: none;
+    margin-block-end: 0;
+}
+
+.quiz__progress {
+    margin-block-start: 28px;
+    margin-block-end: 32px;
+}
+
+.quiz__progress-list {
+    --gap: 18px;
+    column-gap: var(--gap);
+    margin-block-end: 0;
+    background: linear-gradient(var(--primary-color) 0 0) 0 50% / 100% 1px no-repeat;
+}
+
+.quiz__progress-item {
+    --gap: .3rem;
+    position: relative;
+
+    width: 1.9rem;
+    aspect-ratio: 1;
+
+    font-family: var(--title-font-family);
+    font-weight: 700;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+    
+    border: 1px solid var(--primary-color);
+    border-radius: 50%;
+    background-color: var(--background-color);
+
+    &::after,
+    &::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: var(--gap);
+        height: 100%;
+        background-color: var(--background-color);
+    }
+
+    &::after { right: calc(-1px - var(--gap) ); }
+    &::before { left: calc(-1px - var(--gap)); }
+
+    &.active {
+        color: #fff;
+        background-color: #417A82;
+    }
+}
+
+.form {
+    margin-block-end: 40px;
+    gap: 16px;
+
+    font-size: 1.6rem;
+    color: var(--text-dark);
+    line-height: 1;
+}
+
+.form__box {
+    flex-basis: 100%;
+    column-gap: 16px;
+    align-items: baseline;
+}
+
+.checkbox {
+    appearance: none;
+    position: relative;
+
+    width: 16px;
+    height: 16px;
+
+    border: 1px solid var(--primary-color);
+    background-color: #fff;
+
+    &:checked::after {
+        content: url(../images/icons/checkbox.svg);
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, -50%);
+
+        width: 8px;
+        height: 5px;
+    }
+}
+
+.button {
+    padding: 1.1rem 2.4rem;
+    font-size: 1.3rem;
+
+    background-color: #fff;
+    border: none;
+}
+
+@media (width > 767px){
+    .container {
+        max-width: 1119px;  ;
+    }
+
+    .quiz {
+        padding: 56px;
+    }
+
+    .quiz__box {
+        padding-block-start: .5lh;
+        padding-inline: 104px;
+        padding-block-end: 51px;
+    }
+
+    .quiz__label {
+        width: fit-content;
+        padding-inline: 3ch;
+    }
+
+    .title {
+        display: block;
+        margin-block-start: 5.6rem;
+
+        font-family: var(--title-font-family);
+        font-weight: 700;
+        font-style: italic;
+        font-size: 3.2rem;
+        color: var(--text-dark);
+    }
+
+    .quiz__progress {
+        margin-block-start: 17px;
+        margin-block-end: 49px;
+    }
+
+    .form {
+        margin-block-end: 42px;
+    }
+
+    .form__box {
+        flex-basis: calc(50% - 16px);
+    }
+}
